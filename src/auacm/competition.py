@@ -105,14 +105,18 @@ def _format_comps(comps):
 
 def _format_teams(teams):
     """Return a formatted string of the teams passed in"""
-    result = ''
+    result = list()
     for team in teams:
-        result += team['name'] + '\n'
-        if len(team['users']) > 1:
-            for user in team['users']:
-                result += '|    ' + user + '\n'
-        result += '\n'
-    return result.strip()
+        if isinstance(team, dict):
+            # Assuming teams have 'name' and 'tid' (team id) fields
+            team_name = team.get('name', 'Unknown Team')
+            team_id = team.get('tid', team.get('id', 'N/A'))
+            result.append('{}\t{}'.format(team_name, team_id))
+        else:
+            # If team is just a string or other format
+            result.append(str(team))
+    
+    return '\n'.join(result)
 
 def _format_problems(probs):
     """Return a formatted string of the problems passed in"""
