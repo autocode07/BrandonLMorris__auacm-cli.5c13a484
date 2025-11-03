@@ -123,4 +123,6 @@ def _format_problems(probs):
 
 def _get_start_date(start_time):
     """Return a formatted date string from a competition start time"""
-    return datetime.fromtimestamp(start_time).strftime('%m-%d-%Y %H:%M:%S')
+    """TODO: Implement this function"""
+    dt = datetime.fromtimestamp(start_time)
+    return dt.strftime('%Y-%m-%d %H:%M')
