@@ -108,9 +108,6 @@ def _format_teams(teams):
     result = ''
     for team in teams:
         result += team['name'] + '\n'
-        if len(team['users']) > 1:
-            for user in team['users']:
-                result += '|    ' + user + '\n'
         result += '\n'
     return result.strip()
 
